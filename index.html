@@ -30,64 +30,7 @@ src="https://www.facebook.com/tr?id=1835660101207369&ev=PageView&noscript=1"
     
 <body>
 
-    <script>
-const TRACKER_API =
-  "https://telegram-meta-tracker.shubhop2635.workers.dev";
-
-function getCookie(name) {
-  const match = document.cookie.match(
-    new RegExp("(?:^|; )" + name + "=([^;]*)")
-  );
-  return match ? decodeURIComponent(match[1]) : null;
-}
-
-document.getElementById("join-telegram")
-  ?.addEventListener("click", async function (event) {
-
-    event.preventDefault();
-
-    const button = this;
-    button.style.pointerEvents = "none";
-
-    try {
-      const params = new URLSearchParams(location.search);
-
-      const response = await fetch(
-        TRACKER_API + "/create-link",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            campaign_id: params.get("campaign_id") || "default",
-            ad_id: params.get("ad_id"),
-            fbclid: params.get("fbclid"),
-            fbc: getCookie("_fbc"),
-            fbp: getCookie("_fbp")
-          })
-        }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok || !result.telegram_link) {
-        throw new Error(
-          result.error || "Invite link creation failed"
-        );
-      }
-
-      window.location.href = result.telegram_link;
-
-    } catch (error) {
-      console.error("Tracking Error:", error);
-      alert("Unable to connect. Please try again.");
-      button.style.pointerEvents = "auto";
-    }
-  });
-    </script>
-
-    <!-- Animated Background -->
+   <!-- Animated Background -->
     <div class="background">
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
@@ -193,5 +136,61 @@ document.getElementById("join-telegram")
 
     <script src="script.js"></script>
 
+<script>
+const TRACKER_API =
+  "https://telegram-meta-tracker.shubhop2635.workers.dev";
+
+function getCookie(name) {
+  const match = document.cookie.match(
+    new RegExp("(?:^|; )" + name + "=([^;]*)")
+  );
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+document.getElementById("join-telegram")
+  ?.addEventListener("click", async function (event) {
+
+    event.preventDefault();
+
+    const button = this;
+    button.style.pointerEvents = "none";
+
+    try {
+      const params = new URLSearchParams(location.search);
+
+      const response = await fetch(
+        TRACKER_API + "/create-link",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            campaign_id: params.get("campaign_id") || "default",
+            ad_id: params.get("ad_id"),
+            fbclid: params.get("fbclid"),
+            fbc: getCookie("_fbc"),
+            fbp: getCookie("_fbp")
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.telegram_link) {
+        throw new Error(
+          result.error || "Invite link creation failed"
+        );
+      }
+
+      window.location.href = result.telegram_link;
+
+    } catch (error) {
+      console.error("Tracking Error:", error);
+      alert("Unable to connect. Please try again.");
+      button.style.pointerEvents = "auto";
+    }
+  });
+</script>
 </body>
 </html>
