@@ -40,10 +40,12 @@ function getCookie(name) {
 }
 
 document.getElementById("join-telegram")
-  ?.addEventListener("click", async function () {
+  ?.addEventListener("click", async function (event) {
+
+    event.preventDefault();
 
     const button = this;
-    button.disabled = true;
+    button.style.pointerEvents = "none";
 
     try {
       const params = new URLSearchParams(location.search);
@@ -68,15 +70,17 @@ document.getElementById("join-telegram")
       const result = await response.json();
 
       if (!response.ok || !result.telegram_link) {
-        throw new Error("Invite link creation failed");
+        throw new Error(
+          result.error || "Invite link creation failed"
+        );
       }
 
       window.location.href = result.telegram_link;
 
     } catch (error) {
+      console.error("Tracking Error:", error);
       alert("Unable to connect. Please try again.");
-      button.disabled = false;
-      console.error(error);
+      button.style.pointerEvents = "auto";
     }
   });
 </script>
